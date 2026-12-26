@@ -221,14 +221,9 @@ footer .wrap>a:not(.logo){padding:.6rem 0}
  :root{--hh:4.6rem}
  .logo{font-size:2.3rem}.logo small{font-size:.62rem;letter-spacing:.1em}
  header .wrap{gap:.8rem}
- .hero .wrap{grid-template-columns:1fr;gap:0;min-height:0;padding-block:clamp(2.2rem,5svh,3.5rem) 0}
- h1{font-size:min(17.4vw,8.5rem);line-height:.95;letter-spacing:-.05em;margin:.12em 0 .22em;white-space:nowrap}
- h1 em{display:inline}
- .hero .acts{margin-top:1.2rem}
- .oferta{margin-top:.2rem}
- .brama{height:auto;width:min(112%,40rem);margin:-1rem 0 0;justify-self:center}
 }
 @media(min-width:741px) and (max-width:900px){
+ .hero .wrap{min-height:min(calc(100svh - var(--hh)),38rem)}
  .ceny{grid-template-columns:1fr 1.7fr;gap:2rem}
  .wejscia{gap:1rem}
  .wejscia a{padding:3.6rem 1rem 1rem}
@@ -236,6 +231,13 @@ footer .wrap>a:not(.logo){padding:.6rem 0}
  .list{padding-inline:1.6rem}
 }
 @media(max-width:740px){
+ /* zdjęcie wypełnia dokładnie to, co zostaje pod tekstem, więc cały łuk mieści się na pierwszym ekranie */
+ .hero .wrap{grid-template:auto minmax(13rem,1fr)/1fr;gap:0;min-height:calc(100svh - var(--hh));padding-block:clamp(1.4rem,4svh,3rem) .8rem}
+ h1{font-size:min(17.4vw,8.5rem);line-height:.95;letter-spacing:-.05em;margin:.12em 0 .22em;white-space:nowrap}
+ h1 em{display:inline}
+ .hero .acts{margin-top:1.2rem}
+ .oferta{margin-top:.2rem}
+ .brama{height:min(100%,120vw);margin:0;place-self:end center}
  .ceny{grid-template-columns:1fr}
  .ceny>div{position:static}
  .wejscia{grid-template-columns:1fr;max-width:30rem;margin-inline:auto}
@@ -299,12 +301,21 @@ footer .wrap>a:not(.logo){padding:.6rem 0}
  footer .wrap{flex-direction:column;align-items:flex-start;gap:1.1rem}
  .lektura .btn{width:100%}
 }
-@media(max-width:380px){.oferta{display:block}.oferta b{white-space:nowrap;margin-left:0}}
+@media(max-width:740px) and (max-height:800px){
+ .hero .opis{font-size:1rem;line-height:1.5}
+ .hero .acts{margin-top:.9rem}
+}
+/* bardzo niski ekran: najpierw sam tekst, zdjęcie w całości zaraz pod nim */
+@media(max-width:740px) and (max-height:599px),(max-width:319px) and (max-height:700px){
+ .hero .wrap{grid-template-rows:calc(100svh - var(--hh) - 1.4rem) auto}
+ .brama{height:auto;width:100%}
+}
+@media(max-width:380px){.oferta{display:block;min-height:0;margin-top:.7rem}.oferta b{white-space:nowrap;margin-left:0}}
 @media(max-width:350px){.adresat img{width:2.7rem}.adresat h3{font-size:1.4rem}}
 @media(max-width:370px){header .btn{font-size:.85rem;padding-inline:.8rem}.kto{grid-template-columns:1fr}}
 
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
 }
-@media(max-width:319px){.adresat h3{white-space:normal}.list{padding-inline:1.2rem}header .wrap{gap:.4rem}.logo{font-size:1.85rem}.logo small{font-size:.5rem}header .wrap>.btn{font-size:.75rem;padding-inline:.6rem}.uslugi>div{min-width:0}.uslugi .dwie{display:block;columns:1}.uslugi li{white-space:normal}.choices span{font-size:.75rem}.oferta b{margin-left:0}.brama{width:100%}}
+@media(max-width:319px){.adresat h3{white-space:normal}.list{padding-inline:1.2rem}header .wrap{gap:.4rem}.logo{font-size:1.85rem}.logo small{font-size:.5rem}header .wrap>.btn{font-size:.75rem;padding-inline:.6rem}.uslugi>div{min-width:0}.uslugi .dwie{display:block;columns:1}.uslugi li{white-space:normal}.choices span{font-size:.75rem}.oferta b{margin-left:0}}
 @media print{header,.btn,.pnacze,footer{display:none}main>section{padding-block:1rem}}
