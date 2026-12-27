@@ -38,6 +38,7 @@ main>section{padding-block:var(--space);scroll-margin-top:calc(var(--hh) - var(-
 .btn::after,.list::after{content:"";position:absolute;inset:4px;pointer-events:none;border:0 solid transparent;border-image:url(img/rama.svg) 90/18px stretch}
 .btn:hover{background:#2a5542}
 .btn.jasny{background:var(--paper);color:var(--green)}
+.btn.jasny::after{inset:0} /* ramka jest tu krawędzią, więc oba przyciski mają równe boki */
 .btn.jasny:hover{background:var(--rose)}
 .link{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--green)}
 .link:hover{text-decoration-thickness:2px}
@@ -149,6 +150,35 @@ legend,.termin span{padding:0;margin-bottom:.6rem;font-weight:500;color:#f2d6a5}
 .termin{display:block;margin-top:1.5rem}
 .termin span{display:block}
 .termin input{width:100%;max-width:26rem;min-height:3rem;padding:.5rem 1rem;background:transparent;color:var(--paper);border:1px solid var(--gold);border-radius:0}
+.wybierz{display:block;width:100%;max-width:26rem;min-height:3.2rem;padding:.5rem 3.2rem .5rem 1rem;overflow:hidden;text-align:left;text-overflow:ellipsis;white-space:nowrap;color:var(--paper);border:1px solid var(--gold);cursor:pointer;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2d6a5' stroke-width='1.5'%3E%3Cpath d='M3.5 5.5h17v15h-17zM3.5 10h17M8 3v5M16 3v5'/%3E%3C/svg%3E") right 1rem center/1.4rem no-repeat}
+.wybierz:hover{background-color:#2a5542}
+.wybierz.puste{color:#e0d6c8}
+html:has(.okno[open]){overflow:hidden}
+.okno{width:min(25rem,94vw);max-height:calc(100svh - 1rem);margin:auto;padding:0;overflow:auto;border:0;background:var(--paper);color:var(--ink)}
+.okno::backdrop{background:#0f2a1fb3}
+.kal{position:relative;padding:2rem 1.9rem 1.5rem}
+.kal::after{content:"";position:absolute;inset:7px;pointer-events:none;border:0 solid transparent;border-image:url(img/rama.svg) 90/38px stretch}
+.kal h3{font-size:1.9rem;text-align:center}
+.kal button:not(.btn,.link){min-height:2.75rem;padding:0;background:none;border:1px solid transparent;cursor:pointer;font-variant-numeric:lining-nums}
+.kal button:not(.btn,.link):hover:enabled{background:var(--rose)}
+.kal button[aria-pressed=true]:not(.btn){background:var(--green)!important;color:var(--paper)}
+.kal button:disabled{opacity:.38;cursor:default}
+.miesiac{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem}
+.miesiac strong{font-weight:600;color:var(--green)}
+.miesiac button{width:2.75rem}
+.miesiac button::before{content:"";display:block;width:.6rem;height:.6rem;margin:auto;border:solid var(--green);border-width:0 0 2px 2px;rotate:45deg}
+.miesiac button:last-child::before{rotate:225deg}
+.tydzien,.dni{display:grid;grid-template-columns:repeat(5,1fr);gap:.15rem;text-align:center}
+.tydzien{color:var(--bronze);font-size:.9rem}
+.dni{min-height:14.35rem;align-content:start}
+.kal p{margin:.7rem 0 .4rem;font-weight:500;color:var(--green)}
+.kal p span{font-weight:400;color:var(--muted)}
+.godziny{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.kal .godziny button{border-color:#c8ae96}
+.kal .acts{gap:1rem;margin-top:1.1rem}
+.kal .btn{flex:1;min-height:3.1rem}
+.kal .link{background:none;border:0;padding:0 .5rem;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.25em}
 .termin input::placeholder{color:#cbbfae;opacity:1}
 .list{position:relative;background:var(--paper);padding:clamp(2.3rem,min(5vw,6svh),4.5rem) clamp(1.7rem,4.5vw,4.5rem)}
 .list::after{inset:7px;border-image-width:clamp(38px,5vw,60px)}
@@ -158,7 +188,9 @@ legend,.termin span{padding:0;margin-bottom:.6rem;font-weight:500;color:#f2d6a5}
 .adresat p{color:var(--muted);line-height:1.45;margin-top:.25rem}
 .tresc{padding-block:1rem;border-block:1px solid var(--edge);line-height:1.7;white-space:pre-line}
 .koszt{margin:1rem 0;color:var(--muted)}
-.list .acts{gap:.7rem 1rem}
+.list .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13.6rem,100%),1fr));gap:.7rem 1rem}
+.list .acts .btn{padding-inline:1rem}
+.list .kopiuj{justify-self:start}
 .list button.link{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.25em;text-decoration-thickness:1px}
 
 /* Blog: trzy wejścia */
@@ -229,6 +261,7 @@ footer .wrap>a:not(.logo){padding:.6rem 0}
  .wejscia a{padding:3.6rem 1rem 1rem}
  .wejscia h3{font-size:1.45rem}
  .list{padding-inline:1.6rem}
+ .choices span{font-size:.92rem}
 }
 @media(max-width:740px){
  /* zdjęcie wypełnia dokładnie to, co zostaje pod tekstem, więc cały łuk mieści się na pierwszym ekranie */
@@ -317,5 +350,6 @@ footer .wrap>a:not(.logo){padding:.6rem 0}
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
 }
-@media(max-width:319px){.adresat h3{white-space:normal}.list{padding-inline:1.2rem}header .wrap{gap:.4rem}.logo{font-size:1.85rem}.logo small{font-size:.5rem}header .wrap>.btn{font-size:.75rem;padding-inline:.6rem}.uslugi>div{min-width:0}.uslugi .dwie{display:block;columns:1}.uslugi li{white-space:normal}.choices span{font-size:.75rem}.oferta b{margin-left:0}}
+@media(max-height:629px){.kal{padding-block:1.5rem 1.2rem}.kal h3{font-size:1.6rem}.kal button:not(.btn,.link){min-height:2.25rem}.dni{min-height:11.9rem}.kal .acts{margin-top:.8rem}}
+@media(max-width:319px){.kal{padding:1.3rem 1.1rem}.kal h3{font-size:1.5rem}.kal button:not(.btn,.link){min-height:2.4rem;font-size:.9rem}.dni{min-height:12.6rem}.godziny{gap:.25rem}.kal p span{display:none}.miesiac strong{white-space:nowrap}.adresat h3{white-space:normal}.list{padding-inline:1.2rem}header .wrap{gap:.4rem}.logo{font-size:1.85rem}.logo small{font-size:.5rem}header .wrap>.btn{font-size:.75rem;padding-inline:.6rem}.uslugi>div{min-width:0}.uslugi .dwie{display:block;columns:1}.uslugi li{white-space:normal}.choices span{font-size:.75rem}.oferta b{margin-left:0}}
 @media print{header,.btn,.pnacze,footer{display:none}main>section{padding-block:1rem}}
